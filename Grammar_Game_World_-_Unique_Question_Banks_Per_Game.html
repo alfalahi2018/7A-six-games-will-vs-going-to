@@ -1,0 +1,2261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>🎀 Grammar Game World 🌸 — Will vs. Going To</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink: #fce7f3;
+            --rose: #f9a8d4;
+            --lavender: #f3e8ff;
+            --purple-soft: #e9d5ff;
+            --sky: #e0f2fe;
+            --mint: #dcfce7;
+            --peach: #ffedd5;
+            --cream: #fffbeb;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background:
+                radial-gradient(circle at 10% 12%, rgba(249, 168, 212, 0.35) 0%, transparent 38%),
+                radial-gradient(circle at 90% 14%, rgba(216, 180, 254, 0.36) 0%, transparent 40%),
+                radial-gradient(circle at 85% 88%, rgba(186, 230, 253, 0.38) 0%, transparent 40%),
+                radial-gradient(circle at 15% 86%, rgba(187, 247, 208, 0.35) 0%, transparent 40%),
+                linear-gradient(135deg, #fffafd 0%, #faf5ff 48%, #fffbeb 100%);
+            min-height: 100vh;
+            color: #38284a;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .display-font {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        .pastel-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            box-shadow:
+                0 12px 28px -8px rgba(236, 72, 153, 0.14),
+                0 6px 14px -6px rgba(139, 92, 246, 0.12);
+        }
+
+        .pop-btn {
+            transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.16s ease, background-color 0.2s ease;
+        }
+
+        .pop-btn:hover:not(:disabled) {
+            transform: translateY(-2px) scale(1.02);
+        }
+
+        .pop-btn:active:not(:disabled) {
+            transform: translateY(1px) scale(0.98);
+        }
+
+        @keyframes floatCharm {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(4deg); }
+        }
+
+        .float-charm {
+            animation: floatCharm 4s ease-in-out infinite;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.4) rotate(-10deg); opacity: 0; }
+            75% { transform: scale(1.1) rotate(3deg); opacity: 1; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        .pop-in {
+            animation: popIn 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        @keyframes gentleShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-7px); }
+            75% { transform: translateX(7px); }
+        }
+
+        .shake-gentle {
+            animation: gentleShake 0.32s ease;
+        }
+
+        @keyframes confettiFall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+        }
+
+        .confetti-item {
+            position: fixed;
+            top: -24px;
+            pointer-events: none;
+            z-index: 80;
+            animation: confettiFall linear forwards;
+        }
+
+        .win-glow {
+            background: linear-gradient(135deg, #fef08a 0%, #fbcfe8 55%, #e9d5ff 100%) !important;
+            border-color: #ec4899 !important;
+            box-shadow: 0 0 22px rgba(244, 114, 182, 0.6);
+        }
+    </style>
+</head>
+<body class="flex flex-col justify-between min-h-screen p-2.5 sm:p-4 md:p-6 relative">
+
+    <!-- Floating Pastel Decorations -->
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden z-0">
+        <span class="float-charm absolute top-14 left-3 text-2xl sm:text-3xl opacity-70">🎀</span>
+        <span class="float-charm absolute top-24 right-5 text-2xl sm:text-3xl opacity-70" style="animation-delay:0.8s;">🌸</span>
+        <span class="float-charm absolute bottom-20 left-5 text-2xl sm:text-3xl opacity-70" style="animation-delay:1.4s;">🦋</span>
+        <span class="float-charm absolute bottom-24 right-6 text-2xl sm:text-3xl opacity-70" style="animation-delay:2.1s;">✨</span>
+    </div>
+
+    <!-- Global Top Navigation Bar -->
+    <header class="relative z-20 w-full max-w-6xl mx-auto pastel-card rounded-3xl p-3 sm:p-4 mb-4 border-4 border-pink-200">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <!-- Brand / Home Button -->
+            <button type="button" onclick="showMainMenu()" class="pop-btn flex items-center gap-3 text-left group">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-pink-200 via-purple-100 to-sky-200 border-2 border-pink-300 flex items-center justify-center text-2xl shadow-sm">
+                    🎀
+                </div>
+                <div>
+                    <div class="text-lg sm:text-2xl font-bold text-purple-900 group-hover:text-pink-600 transition-colors leading-none">
+                        GRAMMAR GAME WORLD 🌸
+                    </div>
+                    <div class="text-xs font-extrabold text-pink-600 mt-1">
+                        Will vs. Going To Challenge • Grade 7 ESL (Oman)
+                    </div>
+                </div>
+            </button>
+
+            <!-- Global Stats & Controls -->
+            <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+                <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl px-3 py-1.5 text-xs sm:text-sm font-extrabold text-amber-800 flex items-center gap-1">
+                    <span>⭐</span>
+                    <span id="globalStars">0</span>
+                    <span class="text-[11px] font-bold text-amber-600">Stars</span>
+                </div>
+
+                <div class="bg-purple-50 border-2 border-purple-200 rounded-2xl px-3 py-1.5 text-xs sm:text-sm font-extrabold text-purple-800 flex items-center gap-1">
+                    <span>💎</span>
+                    <span id="globalPoints">0</span>
+                    <span class="text-[11px] font-bold text-purple-600">Pts</span>
+                </div>
+
+                <div class="bg-mint-100 bg-emerald-50 border-2 border-emerald-200 rounded-2xl px-3 py-1.5 text-xs sm:text-sm font-extrabold text-emerald-800 flex items-center gap-1">
+                    <span>🔥</span>
+                    <span id="globalStreak">0</span>
+                </div>
+
+                <button id="homeNavBtn" type="button" onclick="showMainMenu()"
+                    class="pop-btn hidden bg-pink-100 hover:bg-pink-200 text-pink-900 border-2 border-pink-300 rounded-2xl px-3 py-1.5 font-extrabold text-xs sm:text-sm shadow-sm">
+                    🏠 Home
+                </button>
+
+                <button id="certNavBtn" type="button" onclick="openCertificateModal()"
+                    class="pop-btn bg-gradient-to-r from-amber-200 to-pink-200 hover:brightness-105 text-purple-950 border-2 border-amber-300 rounded-2xl px-3 py-1.5 font-extrabold text-xs sm:text-sm shadow-sm">
+                    🏆 Trophy Hall
+                </button>
+
+                <button id="audioBtn" type="button" onclick="toggleAudioSystem()"
+                    class="pop-btn bg-sky-100 hover:bg-sky-200 text-sky-900 border-2 border-sky-300 rounded-2xl px-3 py-1.5 font-extrabold text-xs sm:text-sm shadow-sm">
+                    🔊 Sound: ON
+                </button>
+            </div>
+        </div>
+
+        <!-- World Progress Bar -->
+        <div class="mt-3 pt-2.5 border-t border-pink-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="text-xs font-extrabold text-purple-800 flex items-center gap-2">
+                <span>🌷 World Completion:</span>
+                <span id="worldCompletionText" class="bg-pink-100 text-pink-800 px-2.5 py-0.5 rounded-full">0 / 6 Games Mastered</span>
+            </div>
+            <div class="w-full sm:w-64 h-2.5 bg-purple-100 rounded-full overflow-hidden border border-purple-200">
+                <div id="worldCompletionBar" class="h-full bg-gradient-to-r from-pink-400 via-purple-400 to-sky-400 rounded-full transition-all duration-300" style="width: 0%;"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Dynamic Stage Container -->
+    <div id="appViewport" class="relative z-10 w-full max-w-6xl mx-auto flex-grow flex flex-col">
+        <!-- View 1: Main Menu -->
+        <section id="mainMenuView" class="space-y-5">
+            <!-- Hero Welcome Banner -->
+            <div class="pastel-card rounded-3xl p-5 sm:p-7 border-4 border-purple-200 text-center relative overflow-hidden">
+                <div class="inline-flex items-center gap-2 bg-pink-100 text-pink-800 border border-pink-200 rounded-full px-4 py-1 text-xs sm:text-sm font-extrabold mb-2">
+                    <span>🎀</span>
+                    <span>Will vs. Going To Challenge</span>
+                    <span>🌸</span>
+                </div>
+                <h1 class="text-2xl sm:text-4xl font-bold text-purple-950 mb-2">
+                    Welcome to Grammar Game World!
+                </h1>
+                <p class="text-sm sm:text-base font-bold text-purple-800 max-w-2xl mx-auto">
+                    Explore <span class="text-pink-600">6 unique interactive games</span>! Practise instant decisions, promises, offers, predictions, and plans in Omani everyday life. Complete all 6 games to earn your <span class="text-amber-600 font-extrabold">Will &amp; Going To Superstar</span> award!
+                </p>
+            </div>
+
+            <!-- 6 Game Cards Grid -->
+            <div id="gameCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+                <!-- Rendered via JS -->
+            </div>
+        </section>
+
+        <!-- View 2: Active Mini-Game Container -->
+        <section id="activeGameView" class="hidden flex-col flex-grow">
+            <div class="pastel-card rounded-3xl p-4 sm:p-6 border-4 border-pink-200 flex-grow flex flex-col">
+                <!-- Game Sub-Header -->
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b-2 border-pink-100">
+                    <div class="flex items-center gap-2.5">
+                        <span id="activeGameIcon" class="text-3xl">🎀</span>
+                        <div>
+                            <h2 id="activeGameTitle" class="text-xl sm:text-2xl font-bold text-purple-950">Game Title</h2>
+                            <p id="activeGameSubtitle" class="text-xs font-extrabold text-pink-600">Game subtitle</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="restartCurrentGame()"
+                            class="pop-btn bg-amber-100 hover:bg-amber-200 text-amber-900 border-2 border-amber-300 rounded-2xl px-3.5 py-1.5 font-extrabold text-xs sm:text-sm">
+                            🔄 Restart Game
+                        </button>
+                        <button type="button" onclick="showMainMenu()"
+                            class="pop-btn bg-purple-100 hover:bg-purple-200 text-purple-900 border-2 border-purple-300 rounded-2xl px-3.5 py-1.5 font-extrabold text-xs sm:text-sm">
+                            🏠 Menu
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dynamic Mini-Game Body -->
+                <div id="miniGameCanvas" class="flex-grow flex flex-col justify-between"></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Global Footer Credit -->
+    <footer class="relative z-10 w-full max-w-6xl mx-auto mt-5 text-center">
+        <div class="inline-flex items-center gap-2 pastel-card border-2 border-pink-200 text-purple-900 font-extrabold text-xs sm:text-sm px-5 py-2 rounded-full">
+            <span>🌸</span>
+            <span>Created by T. Badria Alfalahi</span>
+            <span>🎀</span>
+        </div>
+    </footer>
+
+    <!-- Champion & Achievements Trophy Hall Modal -->
+    <div id="certModal" class="fixed inset-0 bg-purple-950/55 backdrop-blur-sm z-50 hidden items-center justify-center p-3 sm:p-5 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-5 sm:p-7 border-4 border-pink-300 shadow-2xl my-auto">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-xl sm:text-2xl font-bold text-purple-950 flex items-center gap-2">
+                    <span>🏆</span> Achievements &amp; Superstar Hall
+                </h2>
+                <button type="button" onclick="closeCertificateModal()" class="w-9 h-9 rounded-full bg-pink-100 hover:bg-pink-200 font-extrabold text-pink-700">✕</button>
+            </div>
+
+            <!-- Badges Grid -->
+            <div id="badgesList" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 mb-5">
+                <!-- Populated dynamically -->
+            </div>
+
+            <!-- Certificate Box -->
+            <div id="certificateCard" class="rounded-3xl p-5 sm:p-6 border-4 border-dashed border-amber-400 bg-gradient-to-br from-pink-50 via-purple-50 to-amber-50 text-center">
+                <div class="text-4xl mb-1">👑🌸✨</div>
+                <div id="superstarRankBadge" class="inline-block bg-purple-100 text-purple-800 border border-purple-200 rounded-full px-3 py-0.5 text-xs font-extrabold mb-2">
+                    Rising Grammar Explorer
+                </div>
+                <h3 class="text-xl sm:text-2xl font-bold text-purple-950">
+                    GRAMMAR GAME WORLD CHAMPION
+                </h3>
+                <p class="text-xs sm:text-sm font-bold text-purple-800 mt-1">
+                    Awarded for mastering <strong>WILL vs. GOING TO</strong> across Grammar Game World.
+                </p>
+                <div class="mt-3 pt-3 border-t border-pink-200 flex flex-wrap items-center justify-center gap-4 text-xs font-extrabold text-purple-900">
+                    <span>⭐ Total Stars: <strong id="certStars">0</strong></span>
+                    <span>💎 Total Points: <strong id="certPoints">0</strong></span>
+                    <span>🎮 Games Completed: <strong id="certCompleted">0 / 6</strong></span>
+                </div>
+                <p class="text-xs font-extrabold text-pink-600 mt-3">
+                    Created by T. Badria Alfalahi 🌷
+                </p>
+            </div>
+
+            <div class="mt-5 flex justify-end">
+                <button type="button" onclick="closeCertificateModal()" class="pop-btn bg-gradient-to-r from-pink-400 to-purple-500 text-white font-extrabold px-6 py-2.5 rounded-2xl shadow">
+                    Continue Playing ✨
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =====================================================================
+           1. UNIQUE QUESTION BANKS PER GAME (WILL vs. GOING TO — ESL Grade 7)
+           ===================================================================== */
+        const GAME_QUESTION_BANKS = {
+            tictactoe: [
+                {
+                    level: 'Easy 🌸',
+                    type: 'mcq',
+                    context: '☁️ Muscat Clouds',
+                    prompt: 'Choose the correct option:',
+                    sentence: 'Look at those dark clouds! It ______ rain.',
+                    options: ['will', 'is going to'],
+                    correct: 'is going to',
+                    explanation: 'Dark clouds give clear visual evidence right now -> "is going to".'
+                },
+                {
+                    level: 'Easy 🌸',
+                    type: 'mcq',
+                    context: '⚽ School Match',
+                    prompt: 'Choose the correct option:',
+                    sentence: 'I think our team ______ win.',
+                    options: ['will', 'is going to'],
+                    correct: 'will',
+                    explanation: 'A prediction based on opinion ("I think...") uses "will".'
+                },
+                {
+                    level: 'Easy 🌸',
+                    type: 'mcq',
+                    context: '🤝 Helping a Friend',
+                    prompt: 'Choose the correct option:',
+                    sentence: 'I promise I ______ help you.',
+                    options: ['will', 'am going to'],
+                    correct: 'will',
+                    explanation: 'Promises ("I promise...") use "will".'
+                },
+                {
+                    level: 'Easy 🌸',
+                    type: 'mcq',
+                    context: '🧁 Baking Cake',
+                    prompt: 'Choose the correct option:',
+                    sentence: 'She has bought some flour. She ______ make a cake.',
+                    options: ['will', 'is going to'],
+                    correct: 'is going to',
+                    explanation: 'Buying flour shows preparation/plan beforehand -> "is going to".'
+                },
+                {
+                    level: 'Medium 🦋',
+                    type: 'mcq',
+                    context: '🌴 Khareef in Salalah',
+                    prompt: 'Choose the correct option:',
+                    sentence: 'We have planned our holiday. We ______ visit Salalah.',
+                    options: ['will', 'are going to'],
+                    correct: 'are going to',
+                    explanation: 'A planned holiday to Salalah uses "are going to".'
+                },
+                {
+                    level: 'Medium 🦋',
+                    type: 'mcq',
+                    context: '🎒 School Bag',
+                    prompt: 'Choose the correct option:',
+                    sentence: 'Don’t worry! I ______ carry your bag.',
+                    options: ['will', 'am going to'],
+                    correct: 'will',
+                    explanation: 'Offering help right now uses "will".'
+                },
+                {
+                    level: 'Medium 🦋',
+                    type: 'mcq',
+                    context: '⚠️ Near the Edge',
+                    prompt: 'Choose the correct option:',
+                    sentence: 'The baby is very close to the edge! He ______ fall.',
+                    options: ['will', 'is going to'],
+                    correct: 'is going to',
+                    explanation: 'Being right at the edge is clear evidence now -> "is going to".'
+                },
+                {
+                    level: 'Challenge 👑',
+                    type: 'mcq',
+                    context: '✈️ Holiday Tickets',
+                    prompt: 'Choose the correct option:',
+                    sentence: 'They have booked their tickets. They ______ travel tomorrow.',
+                    options: ['will', 'are going to'],
+                    correct: 'are going to',
+                    explanation: 'Booked tickets show a decided plan -> "are going to".'
+                }
+            ],
+
+            train: [
+                {
+                    level: 'Easy 🌸',
+                    type: 'mcq',
+                    context: '🚂 Station 1: Seeb',
+                    prompt: 'Choose the correct option for the ticket gate:',
+                    sentence: 'I’m thirsty. I ______ buy a cold juice.',
+                    options: ['will', 'am going to'],
+                    correct: 'will',
+                    explanation: 'Deciding to buy a drink right now is a spontaneous choice -> "will".'
+                },
+                {
+                    level: 'Easy 🌸',
+                    type: 'mcq',
+                    context: '🚂 Station 2: Barka',
+                    prompt: 'Choose the correct option for the ticket gate:',
+                    sentence: 'Aisha has a yoga mat. She ______ join the afternoon class.',
+                    options: ['will', 'is going to'],
+                    correct: 'is going to',
+                    explanation: 'Having her mat ready shows a prior plan -> "is going to".'
+                },
+                {
+                    level: 'Easy 🌸',
+                    type: 'mcq',
+                    context: '🚂 Station 3: Sohar',
+                    prompt: 'Choose the correct option for the ticket gate:',
+                    sentence: 'I promise I ______ text you when the train arrives.',
+                    options: ['will', 'am going to'],
+                    correct: 'will',
+                    explanation: 'A promise about texting later uses "will".'
+                },
+                {
+                    level: 'Medium 🦋',
+                    type: 'mcq',
+                    context: '🚂 Station 4: Sur',
+                    prompt: 'Choose the correct option for the ticket gate:',
+                    sentence: 'Look at the sea waves! They ______ splash the wall.',
+                    options: ['will', 'are going to'],
+                    correct: 'are going to',
+                    explanation: 'Seeing big waves hitting the wall is present evidence -> "are going to".'
+                },
+                {
+                    level: 'Medium 🦋',
+                    type: 'mcq',
+                    context: '🚂 Station 5: Nizwa',
+                    prompt: 'Choose the correct option for the ticket gate:',
+                    sentence: 'I think our class ______ enjoy the fort visit.',
+                    options: ['will', 'is going to'],
+                    correct: 'will',
+                    explanation: 'A general prediction/opinion ("I think...") uses "will".'
+                },
+                {
+                    level: 'Medium 🦋',
+                    type: 'mcq',
+                    context: '🚂 Station 6: Ibri',
+                    prompt: 'Choose the correct option for the ticket gate:',
+                    sentence: 'My cousins ______ stay with us this Friday.',
+                    options: ['will', 'are going to'],
+                    correct: 'are going to',
+                    explanation: 'A planned family stay this Friday uses "are going to".'
+                },
+                {
+                    level: 'Challenge 👑',
+                    type: 'complete',
+                    context: '🚂 Station 7: Rustaq',
+                    prompt: 'Complete the express challenge:',
+                    sentence: 'The door is stuck! I ______ push it with you.',
+                    options: ['will', 'am going to'],
+                    correct: 'will',
+                    explanation: 'Offering help on the spot uses "will".'
+                },
+                {
+                    level: 'Challenge 👑',
+                    type: 'mcq',
+                    context: '🚂 Station 8: Khasab',
+                    prompt: 'Choose the correct option for the ticket gate:',
+                    sentence: 'Salma has saved money. She ______ buy a new camera.',
+                    options: ['will', 'is going to'],
+                    correct: 'is going to',
+                    explanation: 'Saving money for a camera shows a planned intention -> "is going to".'
+                }
+            ],
+
+            slingshot: [
+                {
+                    level: 'Easy 🌸',
+                    type: 'mcq',
+                    context: '🎯 Aim Target 1',
+                    prompt: 'Answer to power up the pastel slingshot:',
+                    sentence: 'Oh, the bell is ringing! I ______ pack my books.',
+                    options: ['will', 'am going to'],
+                    correct: 'will',
+                    explanation: 'Reacting at the moment the bell rings uses "will".'
+                },
+                {
+                    level: 'Easy 🌸',
+                    type: 'mcq',
+                    context: '🎯 Aim Target 2',
+                    prompt: 'Answer to power up the pastel slingshot:',
+                    sentence: 'Look at that loose stone! It ______ drop.',
+                    options: ['will', 'is going to'],
+                    correct: 'is going to',
+                    explanation: 'Seeing a loose stone about to drop is clear evidence -> "is going to".'
+                },
+                {
+                    level: 'Easy 🌸',
+                    type: 'mcq',
+                    context: '🎯 Aim Target 3',
+                    prompt: 'Answer to power up the pastel slingshot:',
+                    sentence: 'I’m sure Hind ______ get high marks.',
+                    options: ['will', 'is going to'],
+                    correct: 'will',
+                    explanation: 'Expressing belief/prediction ("I’m sure...") uses "will".'
+                },
+                {
+                    level: 'Medium 🦋',
+                    type: 'mcq',
+                    context: '🎯 Aim Target 4',
+                    prompt: 'Answer to power up the pastel slingshot:',
+                    sentence: 'We have a recipe. We ______ cook pasta for lunch.',
+                    options: ['will', 'are going to'],
+                    correct: 'are going to',
+                    explanation: 'Having a recipe ready shows a plan -> "are going to".'
+                },
+                {
+                    level: 'Medium 🦋',
+                    type: 'mcq',
+                    context: '🎯 Aim Target 5',
+                    prompt: 'Answer to power up the pastel slingshot:',
+                    sentence: 'It’s cold in here. I ______ close the window.',
+                    options: ['will', 'am going to'],
+                    correct: 'will',
+                    explanation: 'Deciding right now because of the cold uses "will".'
+                },
+                {
+                    level: 'Medium 🦋',
+                    type: 'mcq',
+                    context: '🎯 Aim Target 6',
+                    prompt: 'Answer to power up the pastel slingshot:',
+                    sentence: 'Watch out! That cup ______ spill!',
+                    options: ['will', 'is going to'],
+                    correct: 'is going to',
+                    explanation: 'Saying "Watch out!" points to immediate evidence -> "is going to".'
+                },
+                {
+                    level: 'Challenge 👑',
+                    type: 'situation',
+                    context: '🎯 Aim Target 7',
+                    prompt: 'Identify the rule before launching:',
+                    sentence: '“I will explain this grammar rule to you.”',
+                    options: ['Offer / promise', 'Evidence right now'],
+                    correct: 'Offer / promise',
+                    explanation: 'Offering to explain a rule is a helpful offer using "will".'
+                },
+                {
+                    level: 'Challenge 👑',
+                    type: 'mcq',
+                    context: '🎯 Aim Target 8',
+                    prompt: 'Final shot challenge:',
+                    sentence: 'Omar has signed up for art club. He ______ start on Sunday.',
+                    options: ['will', 'is going to'],
+                    correct: 'is going to',
+                    explanation: 'Signing up in advance shows a fixed plan -> "is going to".'
+                }
+            ],
+
+            runner: [
+                {
+                    level: 'Easy 🌸',
+                    type: 'mcq',
+                    context: '🏃‍♀️ Garden Gate',
+                    prompt: 'Pick the right verb form as you run:',
+                    sentence: 'I’m tired. I ______ rest under the tree.',
+                    options: ['will', 'am going to'],
+                    correct: 'will',
+                    explanation: 'Deciding to rest right now uses "will".'
+                },
+                {
+                    level: 'Easy 🌸',
+                    type: 'mcq',
+                    context: '🏃‍♀️ School Gate',
+                    prompt: 'Pick the right verb form as you run:',
+                    sentence: 'Laila bought a notebook. She ______ write her diary.',
+                    options: ['will', 'is going to'],
+                    correct: 'is going to',
+                    explanation: 'Buying a notebook shows a planned intention -> "is going to".'
+                },
+                {
+                    level: 'Easy 🌸',
+                    type: 'mcq',
+                    context: '🏃‍♀️ Track Gate',
+                    prompt: 'Pick the right verb form as you run:',
+                    sentence: 'I promise I ______ never share your secret.',
+                    options: ['will', 'am going to'],
+                    correct: 'will',
+                    explanation: 'A promise to a friend uses "will".'
+                },
+                {
+                    level: 'Medium 🦋',
+                    type: 'mcq',
+                    context: '🏃‍♀️ Sky Gate',
+                    prompt: 'Pick the right verb form as you run:',
+                    sentence: 'Look! The wind is strong. The kite ______ fly high!',
+                    options: ['will', 'is going to'],
+                    correct: 'is going to',
+                    explanation: 'Strong wind right now gives evidence -> "is going to".'
+                },
+                {
+                    level: 'Medium 🦋',
+                    type: 'mcq',
+                    context: '🏃‍♀️ Library Gate',
+                    prompt: 'Pick the right verb form as you run:',
+                    sentence: 'I think the new library ______ open next week.',
+                    options: ['will', 'is going to'],
+                    correct: 'will',
+                    explanation: 'A general prediction/guess ("I think...") uses "will".'
+                },
+                {
+                    level: 'Medium 🦋',
+                    type: 'mcq',
+                    context: '🏃‍♀️ Picnic Gate',
+                    prompt: 'Pick the right verb form as you run:',
+                    sentence: 'They packed fruit and dates. They ______ have a picnic.',
+                    options: ['will', 'are going to'],
+                    correct: 'are going to',
+                    explanation: 'Packing food shows a planned picnic -> "are going to".'
+                },
+                {
+                    level: 'Challenge 👑',
+                    type: 'mcq',
+                    context: '🏃‍♀️ Sprint Gate',
+                    prompt: 'Pick the right verb form as you run:',
+                    sentence: 'Your shoelace is untied! You ______ trip!',
+                    options: ['will', 'are going to'],
+                    correct: 'are going to',
+                    explanation: 'Seeing an untied shoelace is clear evidence -> "are going to".'
+                },
+                {
+                    level: 'Challenge 👑',
+                    type: 'mcq',
+                    context: '🏃‍♀️ Finish Gate',
+                    prompt: 'Pick the right verb form as you run:',
+                    sentence: 'I’ll carry the water bottle. I ______ bring it right now.',
+                    options: ['will', 'am going to'],
+                    correct: 'will',
+                    explanation: 'Deciding right at that moment to bring water uses "will".'
+                }
+            ],
+
+            candy: [
+                {
+                    level: 'Easy 🌸',
+                    type: 'mcq',
+                    context: '🍬 Pink Candy Box',
+                    prompt: 'Solve to unlock your candy swap:',
+                    sentence: 'That strawberry tart looks yummy! I ______ eat one.',
+                    options: ['will', 'am going to'],
+                    correct: 'will',
+                    explanation: 'Choosing a treat right now uses "will".'
+                },
+                {
+                    level: 'Easy 🌸',
+                    type: 'mcq',
+                    context: '🍭 Lavender Candy Box',
+                    prompt: 'Solve to unlock your candy swap:',
+                    sentence: 'Huda has her ballet shoes. She ______ practice at 4 p.m.',
+                    options: ['will', 'is going to'],
+                    correct: 'is going to',
+                    explanation: 'Having shoes ready for 4 p.m. shows a plan -> "is going to".'
+                },
+                {
+                    level: 'Easy 🌸',
+                    type: 'mcq',
+                    context: '🧁 Mint Candy Box',
+                    prompt: 'Solve to unlock your candy swap:',
+                    sentence: 'I promise I ______ wash the dishes after dinner.',
+                    options: ['will', 'am going to'],
+                    correct: 'will',
+                    explanation: 'Making a promise uses "will".'
+                },
+                {
+                    level: 'Medium 🦋',
+                    type: 'mcq',
+                    context: '🍓 Peach Candy Box',
+                    prompt: 'Solve to unlock your candy swap:',
+                    sentence: 'Look at the dark sky! A sandstorm ______ start soon.',
+                    options: ['will', 'is going to'],
+                    correct: 'is going to',
+                    explanation: 'Seeing a dark sky now gives evidence -> "is going to".'
+                },
+                {
+                    level: 'Medium 🦋',
+                    type: 'mcq',
+                    context: '🦄 Cream Candy Box',
+                    prompt: 'Solve to unlock your candy swap:',
+                    sentence: 'I think tomorrow ______ be a fun day at school.',
+                    options: ['will', 'is going to'],
+                    correct: 'will',
+                    explanation: 'A personal guess/opinion ("I think...") uses "will".'
+                },
+                {
+                    level: 'Medium 🦋',
+                    type: 'mcq',
+                    context: '🍬 Star Candy Box',
+                    prompt: 'Solve to unlock your candy swap:',
+                    sentence: 'We have reserved seats. We ______ sit in the front row.',
+                    options: ['will', 'are going to'],
+                    correct: 'are going to',
+                    explanation: 'Reserved seats show a planned arrangement -> "are going to".'
+                },
+                {
+                    level: 'Challenge 👑',
+                    type: 'correct',
+                    context: '🍭 Crown Candy Box',
+                    prompt: 'Choose the right sentence to unlock the swap:',
+                    sentence: 'You forgot your ruler.',
+                    options: ['I will share mine with you.', 'I am going share mine.'],
+                    correct: 'I will share mine with you.',
+                    explanation: 'Sharing right now is a spontaneous offer using "will + base verb".'
+                },
+                {
+                    level: 'Challenge 👑',
+                    type: 'mcq',
+                    context: '🧁 Royal Candy Box',
+                    prompt: 'Solve to unlock your candy swap:',
+                    sentence: 'Maha has a guitar lesson. She ______ learn a new song.',
+                    options: ['will', 'is going to'],
+                    correct: 'is going to',
+                    explanation: 'A planned lesson/intention uses "is going to".'
+                }
+            ],
+
+            castle: [
+                {
+                    level: 'Easy 🌸',
+                    type: 'mcq',
+                    context: '🔮 Courtyard Door',
+                    prompt: 'Unlock the castle door:',
+                    sentence: 'The door is heavy. I ______ open it for you.',
+                    options: ['will', 'am going to'],
+                    correct: 'will',
+                    explanation: 'Offering to open a heavy door on the spot uses "will".'
+                },
+                {
+                    level: 'Easy 🌸',
+                    type: 'mcq',
+                    context: '🔮 Library Door',
+                    prompt: 'Unlock the castle door:',
+                    sentence: 'Reem has a science project. She ______ present it tomorrow.',
+                    options: ['will', 'is going to'],
+                    correct: 'is going to',
+                    explanation: 'Presenting a prepared project tomorrow is a plan -> "is going to".'
+                },
+                {
+                    level: 'Medium 🦋',
+                    type: 'mcq',
+                    context: '🔮 Conservatory Door',
+                    prompt: 'Unlock the castle door:',
+                    sentence: 'I promise I ______ visit you during the holidays.',
+                    options: ['will', 'am going to'],
+                    correct: 'will',
+                    explanation: 'A holiday promise uses "will".'
+                },
+                {
+                    level: 'Medium 🦋',
+                    type: 'mcq',
+                    context: '🔮 Staircase Door',
+                    prompt: 'Unlock the castle door:',
+                    sentence: 'Look! That glass is on the edge. It ______ break!',
+                    options: ['will', 'is going to'],
+                    correct: 'is going to',
+                    explanation: 'Seeing the glass right on the edge is evidence -> "is going to".'
+                },
+                {
+                    level: 'Challenge 👑',
+                    type: 'situation',
+                    context: '👑 Throne Room Master Puzzle',
+                    prompt: 'Master the final castle challenge:',
+                    sentence: '“We are going to plant roses in our garden this spring.”',
+                    options: ['Planned intention', 'Instant promise'],
+                    correct: 'Planned intention',
+                    explanation: 'Planning to plant roses this spring is a prior plan/intention.'
+                },
+                {
+                    level: 'Challenge 👑',
+                    type: 'mcq',
+                    context: '👑 Final Royal Seal',
+                    prompt: 'Final question for the royal crown:',
+                    sentence: 'I think everyone ______ love Grammar Game World!',
+                    options: ['will', 'is going to'],
+                    correct: 'will',
+                    explanation: 'A positive opinion/prediction ("I think...") uses "will".'
+                }
+            ]
+        };
+
+        const gameDecks = {};
+
+        function getQuestionForGame(gameId) {
+            const bank = GAME_QUESTION_BANKS[gameId] || GAME_QUESTION_BANKS.tictactoe;
+            if (!gameDecks[gameId] || gameDecks[gameId].length === 0) {
+                const copy = [...bank];
+                for (let i = copy.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [copy[i], copy[j]] = [copy[j], copy[i]];
+                }
+                gameDecks[gameId] = copy;
+            }
+            return gameDecks[gameId].pop();
+        }
+
+        const GAMES_META = [
+            {
+                id: 'tictactoe',
+                name: 'Tic-Tac-Toe 🎀',
+                icon: '🎀',
+                desc: 'Pink Team (X) vs. Purple Team (O)! Answer grammar questions to claim squares and make 3 in a row.',
+                tag: 'Team Strategy • 3×3'
+            },
+            {
+                id: 'train',
+                name: 'The Magical Train Station 🚂',
+                icon: '🚂',
+                desc: 'Ride the pastel Grammar Express across 10 scenic stations to win the Golden Grammar Ticket!',
+                tag: '10 Stations • Express'
+            },
+            {
+                id: 'slingshot',
+                name: 'Pastel Slingshot Attack 🐦',
+                icon: '🐦',
+                desc: 'Answer a grammar challenge to power your pastel bird slingshot and knock down playful targets across 8 levels!',
+                tag: '8 Physics Levels • Aim & Launch'
+            },
+            {
+                id: 'runner',
+                name: 'Grammar Runner 🏃‍♀️',
+                icon: '🏃‍♀️',
+                desc: 'Dash through a pastel garden & school track! Steer into the right grammar gate, jump obstacles, and collect gems.',
+                tag: '3 Lanes • Dash & Gates'
+            },
+            {
+                id: 'candy',
+                name: 'Candy Match Grammar 🍬',
+                icon: '🍬',
+                desc: 'Unlock moves with grammar power, swap sweet pastel candies, and reach target scores across 10 levels!',
+                tag: '10 Levels • Match-3 Puzzle'
+            },
+            {
+                id: 'castle',
+                name: 'The Mystery Castle 🔮',
+                icon: '🔮',
+                desc: 'Unlock enchanted doors, collect keys, solve puzzles, and conquer the Final Master Challenge!',
+                tag: 'Escape Rooms • Master Crown'
+            }
+        ];
+
+        const BADGES_META = [
+            { id: 'first_star', title: 'First Sparkle ⭐', desc: 'Earn your first star', check: () => state.stars >= 1 },
+            { id: 'streak_3', title: 'Hot Streak 🔥', desc: 'Get 3 answers right in a row', check: () => state.bestStreak >= 3 },
+            { id: 'half_world', title: 'Halfway Hero 🌸', desc: 'Complete 3 of the 6 games', check: () => completedCount() >= 3 },
+            { id: 'points_150', title: 'Gem Collector 💎', desc: 'Reach 150 total points', check: () => state.points >= 150 },
+            { id: 'all_6', title: 'Will & Going To Superstar 🌟', desc: 'Complete all 6 mini-games', check: () => completedCount() === 6 },
+            { id: 'master_300', title: 'Grammar Royalty 👑', desc: 'Reach 300 total points', check: () => state.points >= 300 }
+        ];
+
+        /* =====================================================================
+           2. GLOBAL STATE & PERSISTENCE
+           ===================================================================== */
+        const STORAGE_KEY = 'grammar_game_world_v1_badria';
+
+        let state = {
+            stars: 0,
+            points: 0,
+            streak: 0,
+            bestStreak: 0,
+            soundOn: true,
+            games: {
+                tictactoe: { completed: false, stars: 0 },
+                train: { completed: false, stars: 0 },
+                slingshot: { completed: false, stars: 0 },
+                runner: { completed: false, stars: 0 },
+                candy: { completed: false, stars: 0 },
+                castle: { completed: false, stars: 0 }
+            }
+        };
+
+        function loadSavedState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    state = {
+                        ...state,
+                        ...parsed,
+                        games: { ...state.games, ...(parsed.games || {}) }
+                    };
+                }
+            } catch (_) {}
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (_) {}
+        }
+
+        function completedCount() {
+            return Object.values(state.games).filter(g => g.completed).length;
+        }
+
+        function awardCorrectAnswer(basePoints = 15) {
+            state.streak += 1;
+            if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+            const bonus = state.streak >= 3 ? 5 : 0;
+            state.points += basePoints + bonus;
+            saveState();
+            updateGlobalHeader();
+            return { pointsEarned: basePoints + bonus, bonus };
+        }
+
+        function recordWrongAnswer() {
+            state.streak = 0;
+            saveState();
+            updateGlobalHeader();
+        }
+
+        function completeGameReward(gameId, starsEarned = 3, bonusPoints = 30) {
+            const g = state.games[gameId];
+            if (!g.completed) {
+                g.completed = true;
+                g.stars = Math.max(g.stars, starsEarned);
+                state.stars += starsEarned;
+                state.points += bonusPoints;
+            } else {
+                state.points += 10;
+            }
+            saveState();
+            updateGlobalHeader();
+            renderMainMenu();
+            launchConfetti();
+        }
+
+        function updateGlobalHeader() {
+            document.getElementById('globalStars').textContent = state.stars;
+            document.getElementById('globalPoints').textContent = state.points;
+            document.getElementById('globalStreak').textContent = state.streak;
+            const done = completedCount();
+            document.getElementById('worldCompletionText').textContent = `${done} / 6 Games Mastered`;
+            document.getElementById('worldCompletionBar').style.width = `${(done / 6) * 100}%`;
+        }
+
+        function launchConfetti() {
+            const charms = ['🎀', '🌸', '✨', '💖', '⭐', '🦋', '👑'];
+            for (let i = 0; i < 32; i++) {
+                const el = document.createElement('div');
+                el.className = 'confetti-item text-xl sm:text-2xl';
+                el.textContent = charms[i % charms.length];
+                el.style.left = `${Math.random() * 100}vw`;
+                el.style.animationDuration = `${2.2 + Math.random() * 1.8}s`;
+                el.style.animationDelay = `${Math.random() * 0.5}s`;
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 4500);
+            }
+        }
+
+        /* =====================================================================
+           3. OFFLINE WEB AUDIO (SFX + GENTLE PASTEL BGM)
+           ===================================================================== */
+        let audioCtx = null;
+        let bgmTimer = null;
+        let bgmNoteIdx = 0;
+        const BGM_NOTES = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.0, 698.46];
+
+        function ensureAudio() {
+            if (!state.soundOn) return null;
+            if (!audioCtx) {
+                const Ctx = window.AudioContext || window.webkitAudioContext;
+                if (Ctx) audioCtx = new Ctx();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume().catch(() => {});
+            }
+            return audioCtx;
+        }
+
+        function playSfx(kind) {
+            if (!state.soundOn) return;
+            try {
+                const ctx = ensureAudio();
+                if (!ctx) return;
+                const now = ctx.currentTime;
+
+                if (kind === 'click') {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(660, now);
+                    gain.gain.setValueAtTime(0.06, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.09);
+                } else if (kind === 'correct') {
+                    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(f, now + i * 0.07);
+                        gain.gain.setValueAtTime(0.11, now + i * 0.07);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.07 + 0.22);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(now + i * 0.07);
+                        osc.stop(now + i * 0.07 + 0.23);
+                    });
+                } else if (kind === 'wrong') {
+                    [311.13, 246.94].forEach((f, i) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(f, now + i * 0.12);
+                        gain.gain.setValueAtTime(0.1, now + i * 0.12);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.12 + 0.2);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(now + i * 0.12);
+                        osc.stop(now + i * 0.12 + 0.22);
+                    });
+                } else if (kind === 'win') {
+                    [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(f, now + i * 0.1);
+                        gain.gain.setValueAtTime(0.13, now + i * 0.1);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.1 + 0.35);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(now + i * 0.1);
+                        osc.stop(now + i * 0.1 + 0.36);
+                    });
+                }
+            } catch (_) {}
+        }
+
+        function startBgmLoop() {
+            if (bgmTimer || !state.soundOn) return;
+            bgmTimer = setInterval(() => {
+                if (!state.soundOn || !audioCtx || audioCtx.state !== 'running') return;
+                try {
+                    const now = audioCtx.currentTime;
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(BGM_NOTES[bgmNoteIdx % BGM_NOTES.length], now);
+                    gain.gain.setValueAtTime(0.022, now);
+                    gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.45);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.46);
+                    bgmNoteIdx++;
+                } catch (_) {}
+            }, 620);
+        }
+
+        function stopBgmLoop() {
+            if (bgmTimer) {
+                clearInterval(bgmTimer);
+                bgmTimer = null;
+            }
+        }
+
+        function toggleAudioSystem() {
+            state.soundOn = !state.soundOn;
+            saveState();
+            const btn = document.getElementById('audioBtn');
+            btn.textContent = state.soundOn ? '🔊 Sound: ON' : '🔇 Sound: OFF';
+            if (state.soundOn) {
+                ensureAudio();
+                startBgmLoop();
+                playSfx('click');
+            } else {
+                stopBgmLoop();
+            }
+        }
+
+        /* =====================================================================
+           4. NAVIGATION & MAIN MENU RENDERING
+           ===================================================================== */
+        let currentActiveGameId = null;
+        let cleanupCurrentGame = null;
+
+        function renderMainMenu() {
+            const grid = document.getElementById('gameCardsGrid');
+            grid.innerHTML = '';
+
+            const cardBorders = [
+                'border-pink-300 bg-gradient-to-b from-pink-50/90 to-white',
+                'border-purple-300 bg-gradient-to-b from-purple-50/90 to-white',
+                'border-sky-300 bg-gradient-to-b from-sky-50/90 to-white',
+                'border-emerald-300 bg-gradient-to-b from-emerald-50/90 to-white',
+                'border-amber-300 bg-gradient-to-b from-amber-50/90 to-white',
+                'border-rose-300 bg-gradient-to-b from-rose-50/90 to-white'
+            ];
+
+            GAMES_META.forEach((g, idx) => {
+                const prog = state.games[g.id];
+                const starsHtml = '⭐'.repeat(prog.stars) + '☆'.repeat(Math.max(0, 3 - prog.stars));
+                const card = document.createElement('div');
+                card.className = `pastel-card rounded-3xl p-5 border-4 ${cardBorders[idx]} flex flex-col justify-between`;
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="bg-white/90 border border-purple-200 text-purple-800 text-xs font-extrabold px-3 py-1 rounded-full">
+                                ${g.tag}
+                            </span>
+                            ${prog.completed
+                                ? '<span class="bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-extrabold px-2.5 py-0.5 rounded-full">✓ Done</span>'
+                                : '<span class="bg-pink-100 text-pink-700 text-xs font-extrabold px-2.5 py-0.5 rounded-full">New</span>'}
+                        </div>
+
+                        <div class="h-24 rounded-2xl bg-white/80 border-2 border-dashed border-pink-200 flex items-center justify-center text-5xl mb-3 shadow-inner">
+                            ${g.icon}
+                        </div>
+
+                        <h3 class="text-xl font-bold text-purple-950 mb-1">${g.name}</h3>
+                        <p class="text-xs sm:text-sm font-bold text-purple-800/90 leading-relaxed mb-4">${g.desc}</p>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between text-xs font-extrabold text-amber-600 mb-3 px-1">
+                            <span>Progress Rating:</span>
+                            <span class="text-sm">${starsHtml}</span>
+                        </div>
+                        <button type="button" onclick="launchMiniGame('${g.id}')"
+                            class="pop-btn w-full bg-gradient-to-r from-pink-400 via-purple-400 to-sky-400 hover:brightness-105 text-white font-extrabold py-2.5 rounded-2xl shadow-md text-sm sm:text-base">
+                            ▶ PLAY
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function showMainMenu() {
+            playSfx('click');
+            if (typeof cleanupCurrentGame === 'function') {
+                cleanupCurrentGame();
+                cleanupCurrentGame = null;
+            }
+            currentActiveGameId = null;
+            document.getElementById('activeGameView').classList.add('hidden');
+            document.getElementById('mainMenuView').classList.remove('hidden');
+            document.getElementById('homeNavBtn').classList.add('hidden');
+            renderMainMenu();
+            updateGlobalHeader();
+        }
+
+        function launchMiniGame(gameId) {
+            ensureAudio();
+            startBgmLoop();
+            playSfx('click');
+
+            if (typeof cleanupCurrentGame === 'function') {
+                cleanupCurrentGame();
+                cleanupCurrentGame = null;
+            }
+
+            const meta = GAMES_META.find(item => item.id === gameId);
+            if (!meta) return;
+
+            currentActiveGameId = gameId;
+            document.getElementById('mainMenuView').classList.add('hidden');
+            document.getElementById('activeGameView').classList.remove('hidden');
+            document.getElementById('activeGameView').classList.add('flex');
+            document.getElementById('homeNavBtn').classList.remove('hidden');
+
+            document.getElementById('activeGameIcon').textContent = meta.icon;
+            document.getElementById('activeGameTitle').textContent = meta.name;
+            document.getElementById('activeGameSubtitle').textContent = meta.tag;
+
+            const canvas = document.getElementById('miniGameCanvas');
+            canvas.innerHTML = '';
+
+            if (gameId === 'tictactoe') initTicTacToeGame(canvas);
+            else if (gameId === 'train') initMagicalTrainGame(canvas);
+            else if (gameId === 'slingshot') initSlingshotGame(canvas);
+            else if (gameId === 'runner') initGrammarRunnerGame(canvas);
+            else if (gameId === 'candy') initCandyMatchGame(canvas);
+            else if (gameId === 'castle') initMysteryCastleGame(canvas);
+        }
+
+        function restartCurrentGame() {
+            if (currentActiveGameId) {
+                launchMiniGame(currentActiveGameId);
+            }
+        }
+
+        /* =====================================================================
+           5. TROPHY HALL & CERTIFICATE MODAL
+           ===================================================================== */
+        function openCertificateModal() {
+            playSfx('click');
+            const badgesContainer = document.getElementById('badgesList');
+            badgesContainer.innerHTML = '';
+
+            BADGES_META.forEach(b => {
+                const unlocked = b.check();
+                const el = document.createElement('div');
+                el.className = `rounded-2xl p-3 border-2 text-center ${
+                    unlocked
+                        ? 'bg-amber-50 border-amber-300 text-purple-950'
+                        : 'bg-slate-50 border-slate-200 text-slate-400 opacity-75'
+                }`;
+                el.innerHTML = `
+                    <div class="text-xs font-extrabold">${b.title}</div>
+                    <div class="text-[11px] font-bold mt-0.5">${b.desc}</div>
+                    <div class="text-[10px] font-extrabold mt-1 ${unlocked ? 'text-emerald-600' : 'text-slate-400'}">
+                        ${unlocked ? '★ Unlocked' : 'Locked'}
+                    </div>
+                `;
+                badgesContainer.appendChild(el);
+            });
+
+            const done = completedCount();
+            document.getElementById('certStars').textContent = state.stars;
+            document.getElementById('certPoints').textContent = state.points;
+            document.getElementById('certCompleted').textContent = `${done} / 6`;
+            document.getElementById('superstarRankBadge').textContent =
+                done === 6 ? '🌟 Will & Going To Superstar!' : '🎀 Grammar Game World Explorer';
+
+            const modal = document.getElementById('certModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCertificateModal() {
+            playSfx('click');
+            const modal = document.getElementById('certModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        /* =====================================================================
+           GAME 1: TIC-TAC-TOE 🎀 (Pink Team X vs Purple Team O)
+           ===================================================================== */
+        function initTicTacToeGame(container) {
+            let board = Array(9).fill(null);
+            let turn = 'X';
+            let canPickSquare = false;
+            let q = getQuestionForGame('tictactoe');
+            let over = false;
+            const lines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+
+            container.innerHTML = `
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+                    <div class="lg:col-span-6 flex flex-col items-center">
+                        <div id="tttTurnBox" class="w-full rounded-2xl p-3 mb-3 bg-pink-50 border-2 border-pink-300 text-center font-extrabold text-sm sm:text-base text-pink-800">
+                            🎀 Pink Team (X)'s Turn — Answer first!
+                        </div>
+                        <div id="tttGrid" class="grid grid-cols-3 gap-2.5 sm:gap-3 w-full max-w-[340px] aspect-square"></div>
+                        <div id="tttStatusNote" class="mt-3 text-xs font-extrabold text-purple-700 text-center"></div>
+                    </div>
+                    <div class="lg:col-span-6 bg-pink-50/60 border-2 border-pink-200 rounded-3xl p-4 sm:p-5">
+                        <div id="tttMeta" class="flex items-center justify-between text-xs font-extrabold mb-2"></div>
+                        <p id="tttSentence" class="text-lg sm:text-xl font-extrabold text-purple-950 mb-4"></p>
+                        <div id="tttOptions" class="space-y-2.5"></div>
+                        <div id="tttFb" class="hidden mt-3 rounded-2xl p-3 text-xs sm:text-sm font-bold"></div>
+                    </div>
+                </div>
+            `;
+
+            function renderQ() {
+                document.getElementById('tttMeta').innerHTML = `
+                    <span class="bg-white px-2.5 py-1 rounded-full border border-pink-200 text-pink-700">${q.level}</span>
+                    <span class="bg-white px-2.5 py-1 rounded-full border border-purple-200 text-purple-800">${q.context}</span>
+                `;
+                document.getElementById('tttSentence').textContent = q.sentence;
+                const optsBox = document.getElementById('tttOptions');
+                optsBox.innerHTML = '';
+                q.options.forEach(opt => {
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.className = 'pop-btn w-full bg-white hover:bg-pink-100 border-2 border-pink-300 rounded-2xl p-3 text-left font-extrabold text-sm text-purple-950';
+                    b.textContent = opt;
+                    b.onclick = () => checkAns(opt);
+                    optsBox.appendChild(b);
+                });
+            }
+
+            function renderGrid() {
+                const grid = document.getElementById('tttGrid');
+                grid.innerHTML = '';
+                board.forEach((val, idx) => {
+                    const cell = document.createElement('button');
+                    cell.type = 'button';
+                    cell.id = `ttt-cell-${idx}`;
+                    const playable = !val && canPickSquare && !over;
+                    cell.className = `pop-btn rounded-2xl border-3 flex items-center justify-center text-4xl font-extrabold shadow-sm ${
+                        val === 'X' ? 'bg-pink-100 border-pink-400 text-pink-600' :
+                        val === 'O' ? 'bg-purple-100 border-purple-400 text-purple-700' :
+                        playable ? 'bg-amber-50 hover:bg-amber-100 border-dashed border-pink-400 ring-2 ring-pink-200' :
+                        'bg-white border-purple-200 text-purple-200'
+                    }`;
+                    cell.textContent = val === 'X' ? '✕' : val === 'O' ? '◯' : (idx + 1);
+                    cell.disabled = !playable;
+                    cell.onclick = () => pickCell(idx);
+                    grid.appendChild(cell);
+                });
+            }
+
+            function updateBanner() {
+                const box = document.getElementById('tttTurnBox');
+                const teamLabel = turn === 'X' ? '🎀 Pink Team (X)' : '💜 Purple Team (O)';
+                box.className = `w-full rounded-2xl p-3 mb-3 border-2 text-center font-extrabold text-sm sm:text-base ${
+                    turn === 'X' ? 'bg-pink-50 border-pink-300 text-pink-800' : 'bg-purple-50 border-purple-300 text-purple-800'
+                }`;
+                box.textContent = canPickSquare
+                    ? `${teamLabel}: Correct! Tap an open square!`
+                    : `${teamLabel}'s Turn — Answer the question!`;
+            }
+
+            function checkAns(opt) {
+                if (canPickSquare || over) return;
+                document.querySelectorAll('#tttOptions button').forEach(b => b.disabled = true);
+                const fb = document.getElementById('tttFb');
+                fb.classList.remove('hidden');
+
+                if (opt === q.correct) {
+                    playSfx('correct');
+                    const rew = awardCorrectAnswer(15);
+                    canPickSquare = true;
+                    fb.className = 'mt-3 rounded-2xl p-3 text-xs sm:text-sm font-bold bg-emerald-50 border-2 border-emerald-300 text-emerald-900';
+                    fb.textContent = `Correct! Amazing! 🌸 (+${rew.pointsEarned} pts) Now pick a square!`;
+                    updateBanner();
+                    renderGrid();
+                } else {
+                    playSfx('wrong');
+                    recordWrongAnswer();
+                    fb.className = 'mt-3 rounded-2xl p-3 text-xs sm:text-sm font-bold bg-rose-50 border-2 border-rose-300 text-rose-900';
+                    fb.textContent = `Oops! Try again! 💕 ${q.explanation} Opponent gets the turn.`;
+                    turn = turn === 'X' ? 'O' : 'X';
+                    setTimeout(() => {
+                        if (!over) {
+                            q = getQuestionForGame('tictactoe');
+                            updateBanner();
+                            renderQ();
+                        }
+                    }, 1200);
+                }
+            }
+
+            function pickCell(idx) {
+                if (!canPickSquare || board[idx] || over) return;
+                playSfx('click');
+                board[idx] = turn;
+                canPickSquare = false;
+                renderGrid();
+
+                const winLine = lines.find(([a,b,c]) => board[a] && board[a] === board[b] && board[a] === board[c]);
+                if (winLine) {
+                    over = true;
+                    winLine.forEach(i => document.getElementById(`ttt-cell-${i}`).classList.add('win-glow'));
+                    playSfx('win');
+                    completeGameReward('tictactoe', 3, 30);
+                    document.getElementById('tttStatusNote').textContent =
+                        `🏆 ${turn === 'X' ? 'Pink Team (X)' : 'Purple Team (O)'} wins! +3 ⭐`;
+                    return;
+                }
+
+                if (board.every(Boolean)) {
+                    over = true;
+                    document.getElementById('tttStatusNote').textContent = '🤝 Draw game! Click Restart Game to play again!';
+                    return;
+                }
+
+                turn = turn === 'X' ? 'O' : 'X';
+                q = getQuestionForGame('tictactoe');
+                updateBanner();
+                renderQ();
+            }
+
+            updateBanner();
+            renderGrid();
+            renderQ();
+        }
+
+        /* =====================================================================
+           GAME 2: THE MAGICAL TRAIN STATION 🚂 (10 Stations -> Golden Ticket)
+           ===================================================================== */
+        function initMagicalTrainGame(container) {
+            const totalStations = 10;
+            let stationIdx = 0; // 0..9
+            let q = getQuestionForGame('train');
+            let finished = false;
+
+            container.innerHTML = `
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between text-xs sm:text-sm font-extrabold text-purple-900">
+                        <span>🚂 Station <span id="trainStationNum">1</span> / ${totalStations}</span>
+                        <span id="trainTicketBadge" class="bg-amber-100 text-amber-800 border border-amber-300 px-3 py-1 rounded-full">🎫 Golden Ticket Locked</span>
+                    </div>
+
+                    <!-- Animated Pastel Railway Track -->
+                    <div class="relative rounded-3xl bg-gradient-to-b from-sky-100 via-pink-50 to-emerald-100 border-3 border-purple-200 p-4 overflow-hidden">
+                        <div class="flex justify-between items-center text-lg mb-2 px-2">
+                            <span>🌸</span><span>🦋</span><span>🌷</span><span>🎀</span><span>🏰</span>
+                        </div>
+                        <div class="relative h-14 flex items-center">
+                            <div class="w-full h-2.5 bg-purple-300 rounded-full"></div>
+                            <div id="trainSprite" class="absolute top-1/2 -translate-y-1/2 transition-all duration-700 ease-out text-3xl sm:text-4xl drop-shadow" style="left: 2%;">
+                                🚂🎀
+                            </div>
+                        </div>
+                        <div id="trainStationsRow" class="grid grid-cols-10 gap-1 mt-2 text-center text-[11px] font-extrabold"></div>
+                    </div>
+
+                    <!-- Station Grammar Challenge -->
+                    <div id="trainChallengePanel" class="bg-white/90 border-2 border-purple-200 rounded-3xl p-4 sm:p-5">
+                        <div class="flex items-center justify-between text-xs font-extrabold mb-2">
+                            <span id="trainQLevel" class="text-pink-600"></span>
+                            <span id="trainQCtx" class="text-purple-700"></span>
+                        </div>
+                        <p id="trainQText" class="text-lg sm:text-xl font-extrabold text-purple-950 mb-4"></p>
+                        <div id="trainOpts" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                        <div id="trainFb" class="hidden mt-3 rounded-2xl p-3 text-xs sm:text-sm font-bold"></div>
+                    </div>
+                </div>
+            `;
+
+            function drawTrack() {
+                const row = document.getElementById('trainStationsRow');
+                row.innerHTML = '';
+                for (let i = 0; i < totalStations; i++) {
+                    const s = document.createElement('div');
+                    s.className = `py-1 rounded-lg border ${
+                        i < stationIdx ? 'bg-emerald-200 border-emerald-400 text-emerald-950' :
+                        i === stationIdx ? 'bg-pink-300 border-pink-500 text-white' :
+                        'bg-white/80 border-purple-200 text-purple-700'
+                    }`;
+                    s.textContent = i === totalStations - 1 ? '🎫' : `S${i + 1}`;
+                    row.appendChild(s);
+                }
+                const pct = Math.min(88, (stationIdx / (totalStations - 1)) * 88 + 2);
+                document.getElementById('trainSprite').style.left = `${pct}%`;
+                document.getElementById('trainStationNum').textContent = Math.min(totalStations, stationIdx + 1);
+            }
+
+            function loadStationQ() {
+                q = getQuestionForGame('train');
+                document.getElementById('trainQLevel').textContent = q.level;
+                document.getElementById('trainQCtx').textContent = q.context;
+                document.getElementById('trainQText').textContent = q.sentence;
+                const opts = document.getElementById('trainOpts');
+                opts.innerHTML = '';
+                q.options.forEach(opt => {
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.className = 'pop-btn bg-purple-50 hover:bg-pink-100 border-2 border-purple-300 rounded-2xl p-3.5 font-extrabold text-sm text-purple-950';
+                    b.textContent = opt;
+                    b.onclick = () => answerTrain(opt);
+                    opts.appendChild(b);
+                });
+            }
+
+            function answerTrain(opt) {
+                if (finished) return;
+                document.querySelectorAll('#trainOpts button').forEach(b => b.disabled = true);
+                const fb = document.getElementById('trainFb');
+                const panel = document.getElementById('trainChallengePanel');
+                fb.classList.remove('hidden');
+
+                if (opt === q.correct) {
+                    playSfx('correct');
+                    const rew = awardCorrectAnswer(15);
+                    fb.className = 'mt-3 rounded-2xl p-3 text-xs sm:text-sm font-bold bg-emerald-50 border-2 border-emerald-300 text-emerald-900';
+                    fb.textContent = `Choo-choo! Correct! 🌸 (+${rew.pointsEarned} pts) ${q.explanation}`;
+
+                    stationIdx += 1;
+                    drawTrack();
+
+                    if (stationIdx >= totalStations) {
+                        finished = true;
+                        playSfx('win');
+                        completeGameReward('train', 3, 35);
+                        document.getElementById('trainTicketBadge').textContent = '🎫 Golden Grammar Ticket Won!';
+                        fb.textContent = '🎉 You reached the final station and earned the Golden Grammar Ticket! +3 ⭐';
+                    } else {
+                        setTimeout(() => {
+                            fb.classList.add('hidden');
+                            loadStationQ();
+                        }, 1050);
+                    }
+                } else {
+                    playSfx('wrong');
+                    recordWrongAnswer();
+                    panel.classList.add('shake-gentle');
+                    setTimeout(() => panel.classList.remove('shake-gentle'), 350);
+                    fb.className = 'mt-3 rounded-2xl p-3 text-xs sm:text-sm font-bold bg-rose-50 border-2 border-rose-300 text-rose-900';
+                    fb.textContent = `Oops! Try again! 💕 ${q.explanation}`;
+                    setTimeout(() => {
+                        fb.classList.add('hidden');
+                        loadStationQ();
+                    }, 1300);
+                }
+            }
+
+            drawTrack();
+            loadStationQ();
+        }
+
+        /* =====================================================================
+           GAME 3: PASTEL SLINGSHOT ATTACK 🐦 (8 Levels — Answer to Launch)
+           ===================================================================== */
+        function initSlingshotGame(container) {
+            const totalLevels = 8;
+            let level = 1;
+            let unlocked = false;
+            let launching = false;
+            let q = getQuestionForGame('slingshot');
+            let targets = [];
+
+            container.innerHTML = `
+                <div class="space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-extrabold text-purple-900">
+                        <span>🐦 Level <span id="slingLevel">1</span> / ${totalLevels}</span>
+                        <span id="slingLockStatus" class="bg-pink-100 text-pink-800 border border-pink-300 px-3 py-1 rounded-full">
+                            🔒 Answer Question to Unlock Slingshot
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+                        <!-- Interactive Canvas Arena -->
+                        <div class="lg:col-span-7 rounded-3xl overflow-hidden border-3 border-sky-200 bg-gradient-to-b from-sky-100 via-pink-50 to-emerald-100 relative">
+                            <canvas id="slingCanvas" width="520" height="270" class="w-full h-auto block touch-none cursor-pointer"></canvas>
+                            <div class="px-3 py-1.5 bg-white/85 text-[11px] font-extrabold text-purple-800 flex justify-between">
+                                <span>💡 Drag &amp; release the bird once unlocked!</span>
+                                <span id="slingTargetsLeft">Targets: 2</span>
+                            </div>
+                        </div>
+
+                        <!-- Grammar Unlock Box -->
+                        <div class="lg:col-span-5 bg-pink-50/70 border-2 border-pink-200 rounded-3xl p-4">
+                            <div id="slingQMeta" class="text-xs font-extrabold text-pink-600 mb-1"></div>
+                            <p id="slingQSentence" class="text-base sm:text-lg font-extrabold text-purple-950 mb-3"></p>
+                            <div id="slingQOpts" class="space-y-2"></div>
+                            <div id="slingFb" class="hidden mt-3 rounded-2xl p-2.5 text-xs font-bold"></div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            const cvs = document.getElementById('slingCanvas');
+            const ctx = cvs.getContext('2d');
+            const anchor = { x: 85, y: 175 };
+            let bird = { x: 85, y: 175, vx: 0, vy: 0, r: 16 };
+            let dragging = false;
+            let animId = null;
+
+            function buildLevelTargets() {
+                const count = Math.min(4, 1 + Math.ceil(level / 2));
+                targets = [];
+                for (let i = 0; i < count; i++) {
+                    targets.push({
+                        x: 330 + (i % 2) * 85,
+                        y: 75 + i * 48,
+                        r: 17,
+                        hit: false
+                    });
+                }
+                bird = { x: anchor.x, y: anchor.y, vx: 0, vy: 0, r: 16 };
+                launching = false;
+                unlocked = false;
+                document.getElementById('slingLevel').textContent = level;
+                document.getElementById('slingTargetsLeft').textContent = `Targets: ${targets.length}`;
+                document.getElementById('slingLockStatus').textContent = '🔒 Answer Question to Unlock Slingshot';
+            }
+
+            function renderSlingQ() {
+                q = getQuestionForGame('slingshot');
+                document.getElementById('slingQMeta').textContent = `${q.level} • ${q.context}`;
+                document.getElementById('slingQSentence').textContent = q.sentence;
+                const box = document.getElementById('slingQOpts');
+                box.innerHTML = '';
+                q.options.forEach(opt => {
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.className = 'pop-btn w-full bg-white hover:bg-sky-100 border-2 border-sky-300 rounded-2xl p-2.5 text-left font-extrabold text-xs sm:text-sm text-purple-950';
+                    b.textContent = opt;
+                    b.onclick = () => {
+                        const fb = document.getElementById('slingFb');
+                        fb.classList.remove('hidden');
+                        if (opt === q.correct) {
+                            playSfx('correct');
+                            const rew = awardCorrectAnswer(15);
+                            unlocked = true;
+                            document.getElementById('slingLockStatus').textContent = '🔓 Slingshot Ready! Drag Bird!';
+                            fb.className = 'mt-3 rounded-2xl p-2.5 text-xs font-bold bg-emerald-50 border border-emerald-300 text-emerald-900';
+                            fb.textContent = `Correct! Amazing! 🌸 (+${rew.pointsEarned} pts) Drag & release!`;
+                        } else {
+                            playSfx('wrong');
+                            recordWrongAnswer();
+                            fb.className = 'mt-3 rounded-2xl p-2.5 text-xs font-bold bg-rose-50 border border-rose-300 text-rose-900';
+                            fb.textContent = `Oops! Try again! 💕 ${q.explanation}`;
+                            q = getQuestionForGame('slingshot');
+                            setTimeout(() => {
+                                fb.classList.add('hidden');
+                                renderSlingQ();
+                            }, 1200);
+                        }
+                    };
+                    box.appendChild(b);
+                });
+            }
+
+            function drawScene() {
+                ctx.clearRect(0, 0, cvs.width, cvs.height);
+
+                // Ground
+                ctx.fillStyle = '#bbf7d0';
+                ctx.fillRect(0, 235, cvs.width, 35);
+
+                // Slingshot fork
+                ctx.strokeStyle = '#9d4edd';
+                ctx.lineWidth = 6;
+                ctx.beginPath();
+                ctx.moveTo(anchor.x, 235);
+                ctx.lineTo(anchor.x, anchor.y);
+                ctx.stroke();
+
+                // Elastic band
+                ctx.strokeStyle = unlocked ? '#ec4899' : '#cbd5e1';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(anchor.x - 10, anchor.y - 6);
+                ctx.lineTo(bird.x, bird.y);
+                ctx.lineTo(anchor.x + 10, anchor.y - 6);
+                ctx.stroke();
+
+                // Cute Pastel Bird
+                ctx.fillStyle = unlocked ? '#f472b6' : '#f9a8d4';
+                ctx.beginPath();
+                ctx.arc(bird.x, bird.y, bird.r, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = '#be185d';
+                ctx.lineWidth = 2.5;
+                ctx.stroke();
+
+                // Eyes & beak
+                ctx.fillStyle = '#3b2f4a';
+                ctx.beginPath();
+                ctx.arc(bird.x + 5, bird.y - 3, 2.2, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#f59e0b';
+                ctx.beginPath();
+                ctx.moveTo(bird.x + 12, bird.y);
+                ctx.lineTo(bird.x + 21, bird.y + 3);
+                ctx.lineTo(bird.x + 12, bird.y + 6);
+                ctx.closePath();
+                ctx.fill();
+
+                // Cute Pastel Targets
+                targets.forEach(t => {
+                    if (t.hit) return;
+                    ctx.fillStyle = '#c4b5fd';
+                    ctx.beginPath();
+                    ctx.arc(t.x, t.y, t.r, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.strokeStyle = '#7e22ce';
+                    ctx.lineWidth = 2.5;
+                    ctx.stroke();
+                    ctx.fillStyle = '#4c1d95';
+                    ctx.beginPath();
+                    ctx.arc(t.x - 5, t.y - 2, 2, 0, Math.PI * 2);
+                    ctx.arc(t.x + 5, t.y - 2, 2, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+            }
+
+            function getCanvasPos(e) {
+                const rect = cvs.getBoundingClientRect();
+                const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+                const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+                return {
+                    x: ((clientX - rect.left) / rect.width) * cvs.width,
+                    y: ((clientY - rect.top) / rect.height) * cvs.height
+                };
+            }
+
+            function onDown(e) {
+                if (!unlocked || launching) return;
+                const p = getCanvasPos(e);
+                if (Math.hypot(p.x - bird.x, p.y - bird.y) < 34) {
+                    dragging = true;
+                }
+            }
+
+            function onMove(e) {
+                if (!dragging) return;
+                const p = getCanvasPos(e);
+                const dx = p.x - anchor.x;
+                const dy = p.y - anchor.y;
+                const dist = Math.min(55, Math.hypot(dx, dy));
+                const ang = Math.atan2(dy, dx);
+                bird.x = anchor.x + Math.cos(ang) * dist;
+                bird.y = anchor.y + Math.sin(ang) * dist;
+            }
+
+            function onUp() {
+                if (!dragging) return;
+                dragging = false;
+                launching = true;
+                unlocked = false;
+                bird.vx = (anchor.x - bird.x) * 0.24;
+                bird.vy = (anchor.y - bird.y) * 0.24;
+                playSfx('click');
+            }
+
+            cvs.addEventListener('mousedown', onDown);
+            window.addEventListener('mousemove', onMove);
+            window.addEventListener('mouseup', onUp);
+            cvs.addEventListener('touchstart', onDown, { passive: true });
+            window.addEventListener('touchmove', onMove, { passive: true });
+            window.addEventListener('touchend', onUp);
+
+            function loop() {
+                if (launching) {
+                    bird.x += bird.vx;
+                    bird.y += bird.vy;
+                    bird.vy += 0.28;
+
+                    targets.forEach(t => {
+                        if (!t.hit && Math.hypot(bird.x - t.x, bird.y - t.y) < bird.r + t.r) {
+                            t.hit = true;
+                            playSfx('correct');
+                            state.points += 10;
+                            saveState();
+                            updateGlobalHeader();
+                        }
+                    });
+
+                    const remaining = targets.filter(t => !t.hit).length;
+                    document.getElementById('slingTargetsLeft').textContent = `Targets: ${remaining}`;
+
+                    if (remaining === 0) {
+                        launching = false;
+                        if (level < totalLevels) {
+                            level += 1;
+                            buildLevelTargets();
+                            renderSlingQ();
+                        } else {
+                            playSfx('win');
+                            completeGameReward('slingshot', 3, 35);
+                            document.getElementById('slingLockStatus').textContent = '🏆 All 8 Levels Cleared! +3 ⭐';
+                        }
+                    } else if (bird.x > cvs.width + 30 || bird.y > cvs.height + 30 || bird.x < -30) {
+                        launching = false;
+                        bird = { x: anchor.x, y: anchor.y, vx: 0, vy: 0, r: 16 };
+                        renderSlingQ();
+                    }
+                }
+                drawScene();
+                animId = requestAnimationFrame(loop);
+            }
+
+            buildLevelTargets();
+            renderSlingQ();
+            loop();
+
+            cleanupCurrentGame = () => {
+                if (animId) cancelAnimationFrame(animId);
+                window.removeEventListener('mousemove', onMove);
+                window.removeEventListener('mouseup', onUp);
+                window.removeEventListener('touchmove', onMove);
+                window.removeEventListener('touchend', onUp);
+            };
+        }
+
+        /* =====================================================================
+           GAME 4: GRAMMAR RUNNER 🏃‍♀️ (3 Lanes, Gates, Jump, Gems & Distance)
+           ===================================================================== */
+        function initGrammarRunnerGame(container) {
+            let lane = 1; // 0, 1, 2
+            let jumping = false;
+            let lives = 3;
+            let distance = 0;
+            let coins = 0;
+            let gateY = 20;
+            let speed = 1.45;
+            let q = getQuestionForGame('runner');
+            let leftOpt = q.options[0];
+            let rightOpt = q.options[1];
+            let finished = false;
+            let animId = null;
+
+            container.innerHTML = `
+                <div class="space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-extrabold text-purple-900">
+                        <span>🏃‍♀️ Distance: <span id="runDist">0</span>m / 120m</span>
+                        <span>💎 Gems: <span id="runCoins">0</span></span>
+                        <span id="runLives">❤️❤️❤️</span>
+                    </div>
+
+                    <!-- 3-Lane Pastel Track -->
+                    <div class="relative h-64 sm:h-72 rounded-3xl border-3 border-emerald-200 bg-gradient-to-b from-pink-100 via-purple-50 to-emerald-100 overflow-hidden select-none">
+                        <!-- 3 Lane Guides -->
+                        <div class="grid grid-cols-3 h-full">
+                            <div class="border-r-2 border-dashed border-pink-200 flex flex-col items-center pt-2">
+                                <span class="bg-white/90 border border-pink-300 rounded-xl px-2 py-0.5 text-[11px] font-extrabold text-pink-700" id="gateLeftLabel">${leftOpt}</span>
+                            </div>
+                            <div class="border-r-2 border-dashed border-purple-200 flex flex-col items-center pt-2">
+                                <span class="bg-amber-100/90 border border-amber-300 rounded-xl px-2 py-0.5 text-[11px] font-extrabold text-amber-800">✨ Gem Lane</span>
+                            </div>
+                            <div class="flex flex-col items-center pt-2">
+                                <span class="bg-white/90 border border-sky-300 rounded-xl px-2 py-0.5 text-[11px] font-extrabold text-sky-700" id="gateRightLabel">${rightOpt}</span>
+                            </div>
+                        </div>
+
+                        <!-- Moving Gate Bar -->
+                        <div id="runnerGate" class="absolute left-0 right-0 h-8 flex items-center justify-around pointer-events-none" style="top: 20px;">
+                            <div class="w-1/3 flex justify-center">
+                                <span id="gatePillA" class="bg-pink-400 text-white font-extrabold text-xs px-3 py-1 rounded-full shadow">${leftOpt}</span>
+                            </div>
+                            <div class="w-1/3 flex justify-center">
+                                <span class="text-xl">💎</span>
+                            </div>
+                            <div class="w-1/3 flex justify-center">
+                                <span id="gatePillB" class="bg-purple-500 text-white font-extrabold text-xs px-3 py-1 rounded-full shadow">${rightOpt}</span>
+                            </div>
+                        </div>
+
+                        <!-- Schoolgirl Runner -->
+                        <div id="runnerGirl" class="absolute bottom-4 transition-all duration-150 text-3xl sm:text-4xl" style="left: 50%; transform: translateX(-50%);">
+                            🏃‍♀️
+                        </div>
+                    </div>
+
+                    <!-- Current Sentence Prompt & Touch Controls -->
+                    <div class="bg-white/90 border-2 border-purple-200 rounded-2xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <div class="text-[11px] font-extrabold text-pink-600">${q.level} • Enter Left or Right Gate!</div>
+                            <div id="runnerSentence" class="text-sm sm:text-base font-extrabold text-purple-950">${q.sentence}</div>
+                            <div id="runnerFb" class="text-xs font-bold text-purple-700 mt-0.5"></div>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button type="button" id="runLeftBtn" class="pop-btn bg-pink-100 hover:bg-pink-200 border-2 border-pink-300 rounded-2xl px-3.5 py-2 font-extrabold text-xs">⬅ Left</button>
+                            <button type="button" id="runJumpBtn" class="pop-btn bg-amber-100 hover:bg-amber-200 border-2 border-amber-300 rounded-2xl px-3.5 py-2 font-extrabold text-xs">⬆ Jump</button>
+                            <button type="button" id="runRightBtn" class="pop-btn bg-sky-100 hover:bg-sky-200 border-2 border-sky-300 rounded-2xl px-3.5 py-2 font-extrabold text-xs">Right ➡</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            function nextGateQuestion() {
+                q = getQuestionForGame('runner');
+                const swap = Math.random() > 0.5;
+                leftOpt = swap ? q.options[1] : q.options[0];
+                rightOpt = swap ? q.options[0] : q.options[1];
+                document.getElementById('gateLeftLabel').textContent = leftOpt;
+                document.getElementById('gateRightLabel').textContent = rightOpt;
+                document.getElementById('gatePillA').textContent = leftOpt;
+                document.getElementById('gatePillB').textContent = rightOpt;
+                document.getElementById('runnerSentence').textContent = q.sentence;
+            }
+
+            function moveLane(delta) {
+                if (finished) return;
+                playSfx('click');
+                lane = Math.max(0, Math.min(2, lane + delta));
+                const leftPct = lane === 0 ? '16.6%' : lane === 1 ? '50%' : '83.3%';
+                document.getElementById('runnerGirl').style.left = leftPct;
+            }
+
+            function doJump() {
+                if (finished || jumping) return;
+                playSfx('click');
+                jumping = true;
+                const girl = document.getElementById('runnerGirl');
+                girl.style.transform = 'translateX(-50%) translateY(-28px) scale(1.1)';
+                setTimeout(() => {
+                    girl.style.transform = 'translateX(-50%) translateY(0px) scale(1)';
+                    jumping = false;
+                }, 420);
+            }
+
+            function onKey(e) {
+                if (e.key === 'ArrowLeft') moveLane(-1);
+                else if (e.key === 'ArrowRight') moveLane(1);
+                else if (e.key === 'ArrowUp' || e.key === ' ') doJump();
+            }
+
+            document.getElementById('runLeftBtn').onclick = () => moveLane(-1);
+            document.getElementById('runRightBtn').onclick = () => moveLane(1);
+            document.getElementById('runJumpBtn').onclick = doJump;
+            window.addEventListener('keydown', onKey);
+
+            function tick() {
+                if (finished) return;
+                gateY += speed;
+                document.getElementById('runnerGate').style.top = `${gateY}px`;
+
+                if (gateY > 185) {
+                    gateY = 18;
+                    distance += 15;
+                    document.getElementById('runDist').textContent = Math.min(120, distance);
+
+                    const fb = document.getElementById('runnerFb');
+                    if (lane === 1) {
+                        coins += 1;
+                        document.getElementById('runCoins').textContent = coins;
+                        playSfx('click');
+                        fb.textContent = '✨ Collected a gem in the middle lane!';
+                    } else {
+                        const chosen = lane === 0 ? leftOpt : rightOpt;
+                        if (chosen === q.correct) {
+                            playSfx('correct');
+                            coins += 2;
+                            document.getElementById('runCoins').textContent = coins;
+                            const rew = awardCorrectAnswer(15);
+                            fb.textContent = `🌸 Correct gate! +${rew.pointsEarned} pts • ${q.explanation}`;
+                            speed = Math.min(2.4, speed + 0.08);
+                        } else {
+                            playSfx('wrong');
+                            recordWrongAnswer();
+                            lives -= 1;
+                            document.getElementById('runLives').textContent = '❤️'.repeat(Math.max(0, lives)) || '💔';
+                            fb.textContent = `💕 Oops! ${q.explanation}`;
+                            if (lives <= 0) {
+                                finished = true;
+                                fb.textContent = '💔 Out of lives! Click Restart Game to run again!';
+                                return;
+                            }
+                        }
+                    }
+
+                    if (distance >= 120) {
+                        finished = true;
+                        playSfx('win');
+                        completeGameReward('runner', 3, 35);
+                        fb.textContent = '🏆 120m reached! Grammar Runner Champion! +3 ⭐';
+                        return;
+                    }
+                    nextGateQuestion();
+                }
+
+                animId = requestAnimationFrame(tick);
+            }
+
+            tick();
+            cleanupCurrentGame = () => {
+                if (animId) cancelAnimationFrame(animId);
+                window.removeEventListener('keydown', onKey);
+            };
+        }
+
+        /* =====================================================================
+           GAME 5: CANDY MATCH GRAMMAR 🍬 (10 Levels — Grammar + Match-3)
+           ===================================================================== */
+        function initCandyMatchGame(container) {
+            const candies = ['🍬', '🍭', '🧁', '🍓', '🦄'];
+            const totalLevels = 10;
+            let level = 1;
+            let movesLeft = 10;
+            let levelScore = 0;
+            let targetScore = 60;
+            let moveUnlocked = false;
+            let selectedIdx = null;
+            let q = getQuestionForGame('candy');
+            let grid = [];
+            let finished = false;
+
+            container.innerHTML = `
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+                    <div class="lg:col-span-6 flex flex-col items-center">
+                        <div class="w-full flex items-center justify-between text-xs font-extrabold text-purple-900 mb-2">
+                            <span>🍬 Level <span id="candyLvl">1</span>/${totalLevels}</span>
+                            <span>🎯 Goal: <span id="candyGoal">60</span> pts (Now: <span id="candyPts">0</span>)</span>
+                            <span>👟 Moves: <span id="candyMoves">10</span></span>
+                        </div>
+                        <div id="candyLockBar" class="w-full mb-2 rounded-2xl py-1.5 px-3 text-center text-xs font-extrabold bg-pink-100 text-pink-800 border border-pink-300">
+                            🔒 Answer the grammar question to unlock 1 swap!
+                        </div>
+                        <div id="candyGrid" class="grid grid-cols-5 gap-1.5 sm:gap-2 w-full max-w-[320px] aspect-square bg-pink-50/90 p-2.5 rounded-3xl border-3 border-pink-200"></div>
+                    </div>
+
+                    <div class="lg:col-span-6 bg-purple-50/70 border-2 border-purple-200 rounded-3xl p-4 sm:p-5">
+                        <div id="candyQMeta" class="text-xs font-extrabold text-pink-600 mb-1"></div>
+                        <p id="candyQText" class="text-base sm:text-lg font-extrabold text-purple-950 mb-3"></p>
+                        <div id="candyQOpts" class="space-y-2"></div>
+                        <div id="candyFb" class="hidden mt-3 rounded-2xl p-2.5 text-xs font-bold"></div>
+                    </div>
+                </div>
+            `;
+
+            function setupBoard() {
+                grid = Array.from({ length: 25 }, () => candies[Math.floor(Math.random() * candies.length)]);
+                targetScore = 50 + level * 15;
+                movesLeft = 10;
+                levelScore = 0;
+                moveUnlocked = false;
+                selectedIdx = null;
+                document.getElementById('candyLvl').textContent = level;
+                document.getElementById('candyGoal').textContent = targetScore;
+                document.getElementById('candyPts').textContent = levelScore;
+                document.getElementById('candyMoves').textContent = movesLeft;
+                document.getElementById('candyLockBar').textContent = '🔒 Answer the grammar question to unlock 1 swap!';
+                renderCandyGrid();
+                renderCandyQ();
+            }
+
+            function renderCandyQ() {
+                q = getQuestionForGame('candy');
+                document.getElementById('candyQMeta').textContent = `${q.level} • ${q.context}`;
+                document.getElementById('candyQText').textContent = q.sentence;
+                const opts = document.getElementById('candyQOpts');
+                opts.innerHTML = '';
+                q.options.forEach(opt => {
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.className = 'pop-btn w-full bg-white hover:bg-pink-100 border-2 border-pink-300 rounded-2xl p-2.5 text-left font-extrabold text-xs sm:text-sm text-purple-950';
+                    b.textContent = opt;
+                    b.onclick = () => {
+                        const fb = document.getElementById('candyFb');
+                        fb.classList.remove('hidden');
+                        if (opt === q.correct) {
+                            playSfx('correct');
+                            const rew = awardCorrectAnswer(10);
+                            moveUnlocked = true;
+                            document.getElementById('candyLockBar').textContent = '🔓 Swap Unlocked! Tap two adjacent candies!';
+                            fb.className = 'mt-3 rounded-2xl p-2.5 text-xs font-bold bg-emerald-50 border border-emerald-300 text-emerald-900';
+                            fb.textContent = `Sweet! Correct! 🌸 (+${rew.pointsEarned} pts) Now swap two candies!`;
+                            renderCandyGrid();
+                        } else {
+                            playSfx('wrong');
+                            recordWrongAnswer();
+                            fb.className = 'mt-3 rounded-2xl p-2.5 text-xs font-bold bg-rose-50 border border-rose-300 text-rose-900';
+                            fb.textContent = `Oops! Try again! 💕 ${q.explanation}`;
+                            renderCandyQ();
+                        }
+                    };
+                    opts.appendChild(b);
+                });
+            }
+
+            function checkMatchesAndPop() {
+                const toClear = new Set();
+                // Horizontal 3+
+                for (let r = 0; r < 5; r++) {
+                    for (let c = 0; c < 3; c++) {
+                        const idx = r * 5 + c;
+                        if (grid[idx] === grid[idx + 1] && grid[idx] === grid[idx + 2]) {
+                            toClear.add(idx); toClear.add(idx + 1); toClear.add(idx + 2);
+                        }
+                    }
+                }
+                // Vertical 3+
+                for (let c = 0; c < 5; c++) {
+                    for (let r = 0; r < 3; r++) {
+                        const idx = r * 5 + c;
+                        if (grid[idx] === grid[idx + 5] && grid[idx] === grid[idx + 10]) {
+                            toClear.add(idx); toClear.add(idx + 5); toClear.add(idx + 10);
+                        }
+                    }
+                }
+
+                if (toClear.size > 0) {
+                    const earned = toClear.size * 10;
+                    levelScore += earned;
+                    state.points += earned;
+                    saveState();
+                    updateGlobalHeader();
+                    document.getElementById('candyPts').textContent = levelScore;
+                    toClear.forEach(i => {
+                        grid[i] = candies[Math.floor(Math.random() * candies.length)];
+                    });
+                } else {
+                    levelScore += 10;
+                    document.getElementById('candyPts').textContent = levelScore;
+                }
+
+                if (levelScore >= targetScore) {
+                    if (level < totalLevels) {
+                        level += 1;
+                        playSfx('correct');
+                        setupBoard();
+                    } else {
+                        finished = true;
+                        playSfx('win');
+                        completeGameReward('candy', 3, 35);
+                        document.getElementById('candyLockBar').textContent = '🏆 All 10 Candy Levels Completed! +3 ⭐';
+                    }
+                } else if (movesLeft <= 0) {
+                    finished = true;
+                    document.getElementById('candyLockBar').textContent = '👟 Out of moves! Click Restart Game to retry!';
+                }
+            }
+
+            function renderCandyGrid() {
+                const box = document.getElementById('candyGrid');
+                box.innerHTML = '';
+                grid.forEach((c, idx) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = `pop-btn rounded-2xl text-2xl sm:text-3xl flex items-center justify-center border-2 ${
+                        selectedIdx === idx ? 'bg-amber-200 border-amber-500 scale-105' :
+                        moveUnlocked ? 'bg-white hover:bg-pink-100 border-pink-200' :
+                        'bg-white/80 border-purple-100 opacity-85'
+                    }`;
+                    btn.textContent = c;
+                    btn.disabled = !moveUnlocked || finished;
+                    btn.onclick = () => {
+                        if (!moveUnlocked || finished) return;
+                        playSfx('click');
+                        if (selectedIdx === null) {
+                            selectedIdx = idx;
+                            renderCandyGrid();
+                        } else {
+                            const r1 = Math.floor(selectedIdx / 5), c1 = selectedIdx % 5;
+                            const r2 = Math.floor(idx / 5), c2 = idx % 5;
+                            if (Math.abs(r1 - r2) + Math.abs(c1 - c2) === 1) {
+                                const tmp = grid[selectedIdx];
+                                grid[selectedIdx] = grid[idx];
+                                grid[idx] = tmp;
+                                movesLeft -= 1;
+                                document.getElementById('candyMoves').textContent = movesLeft;
+                                moveUnlocked = false;
+                                selectedIdx = null;
+                                checkMatchesAndPop();
+                                renderCandyGrid();
+                                if (!finished) renderCandyQ();
+                            } else {
+                                selectedIdx = idx;
+                                renderCandyGrid();
+                            }
+                        }
+                    };
+                    box.appendChild(btn);
+                });
+            }
+
+            setupBoard();
+        }
+
+        /* =====================================================================
+           GAME 6: THE MYSTERY CASTLE 🔮 (5 Rooms -> Master Challenge -> Crown)
+           ===================================================================== */
+        function initMysteryCastleGame(container) {
+            const rooms = [
+                { name: '🎀 Rose Courtyard', clue: 'Butterfly Clue: Look for plans or visual signs!' },
+                { name: '🦋 Lavender Library', clue: 'Scroll Clue: Promises and quick offers use WILL!' },
+                { name: '🌸 Crystal Conservatory', clue: 'Garden Clue: Notice what is happening right now!' },
+                { name: '💎 Starlight Staircase', clue: 'Key Clue: Plans made ahead use GOING TO!' },
+                { name: '👑 Grammar Master Throne Room', clue: 'Final Boss Clue: Think carefully about meaning!' }
+            ];
+            let roomIdx = 0;
+            let keys = 0;
+            let q = getQuestionForGame('castle');
+            let done = false;
+
+            container.innerHTML = `
+                <div class="space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-extrabold text-purple-900">
+                        <span>🏰 Room <span id="castleRoomNum">1</span> / ${rooms.length}: <span id="castleRoomName"></span></span>
+                        <span class="bg-amber-100 text-amber-800 border border-amber-300 px-3 py-1 rounded-full">🗝️ Keys: <span id="castleKeys">0</span> / 5</span>
+                    </div>
+
+                    <!-- Castle Rooms Map -->
+                    <div class="grid grid-cols-5 gap-2 text-center text-xs font-extrabold">
+                        ${rooms.map((r, i) => `
+                            <div id="castle-door-${i}" class="py-2 px-1 rounded-2xl border-2 ${
+                                i === 0 ? 'bg-pink-100 border-pink-400 text-pink-900' : 'bg-purple-50 border-purple-200 text-purple-400'
+                            }">
+                                ${i === 4 ? '👑' : '🚪'} R${i + 1}
+                            </div>
+                        `).join('')}
+                    </div>
+
+                    <!-- Room Puzzle Panel -->
+                    <div class="bg-gradient-to-br from-purple-50/90 via-pink-50/80 to-amber-50/90 border-2 border-purple-200 rounded-3xl p-4 sm:p-5">
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-extrabold mb-2">
+                            <span id="castleClue" class="text-purple-700"></span>
+                            <span id="castleLevel" class="text-pink-600"></span>
+                        </div>
+                        <p id="castleSentence" class="text-lg sm:text-xl font-extrabold text-purple-950 mb-4"></p>
+                        <div id="castleOpts" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                        <div id="castleFb" class="hidden mt-3 rounded-2xl p-3 text-xs sm:text-sm font-bold"></div>
+                    </div>
+                </div>
+            `;
+
+            function loadRoom() {
+                q = getQuestionForGame('castle');
+                document.getElementById('castleRoomNum').textContent = roomIdx + 1;
+                document.getElementById('castleRoomName').textContent = rooms[roomIdx].name;
+                document.getElementById('castleClue').textContent = rooms[roomIdx].clue;
+                document.getElementById('castleLevel').textContent = roomIdx === 4 ? '👑 Master Challenge' : q.level;
+                document.getElementById('castleSentence').textContent = q.sentence;
+
+                rooms.forEach((_, i) => {
+                    const door = document.getElementById(`castle-door-${i}`);
+                    if (!door) return;
+                    door.className = `py-2 px-1 rounded-2xl border-2 ${
+                        i < roomIdx ? 'bg-emerald-100 border-emerald-400 text-emerald-900' :
+                        i === roomIdx ? 'bg-pink-100 border-pink-400 text-pink-900' :
+                        'bg-purple-50 border-purple-200 text-purple-400'
+                    }`;
+                });
+
+                const opts = document.getElementById('castleOpts');
+                opts.innerHTML = '';
+                q.options.forEach(opt => {
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.className = 'pop-btn bg-white hover:bg-purple-100 border-2 border-purple-300 rounded-2xl p-3.5 font-extrabold text-sm text-purple-950';
+                    b.textContent = opt;
+                    b.onclick = () => solveCastle(opt);
+                    opts.appendChild(b);
+                });
+            }
+
+            function solveCastle(opt) {
+                if (done) return;
+                document.querySelectorAll('#castleOpts button').forEach(b => b.disabled = true);
+                const fb = document.getElementById('castleFb');
+                fb.classList.remove('hidden');
+
+                if (opt === q.correct) {
+                    playSfx('correct');
+                    keys += 1;
+                    document.getElementById('castleKeys').textContent = keys;
+                    const rew = awardCorrectAnswer(20);
+                    fb.className = 'mt-3 rounded-2xl p-3 text-xs sm:text-sm font-bold bg-emerald-50 border-2 border-emerald-300 text-emerald-900';
+                    fb.textContent = `🗝️ Door unlocked! (+${rew.pointsEarned} pts) ${q.explanation}`;
+
+                    roomIdx += 1;
+                    if (roomIdx >= rooms.length) {
+                        done = true;
+                        playSfx('win');
+                        completeGameReward('castle', 3, 40);
+                        fb.textContent = '👑 You conquered the Mystery Castle & unlocked your Champion Certificate! +3 ⭐';
+                        setTimeout(openCertificateModal, 900);
+                    } else {
+                        setTimeout(() => {
+                            fb.classList.add('hidden');
+                            loadRoom();
+                        }, 1100);
+                    }
+                } else {
+                    playSfx('wrong');
+                    recordWrongAnswer();
+                    fb.className = 'mt-3 rounded-2xl p-3 text-xs sm:text-sm font-bold bg-rose-50 border-2 border-rose-300 text-rose-900';
+                    fb.textContent = `🔮 The door stays locked! Try again! ${q.explanation}`;
+                    setTimeout(() => {
+                        fb.classList.add('hidden');
+                        loadRoom();
+                    }, 1250);
+                }
+            }
+
+            loadRoom();
+        }
+
+        /* =====================================================================
+           6. INITIALIZATION
+           ===================================================================== */
+        window.addEventListener('DOMContentLoaded', () => {
+            loadSavedState();
+            const audioBtn = document.getElementById('audioBtn');
+            audioBtn.textContent = state.soundOn ? '🔊 Sound: ON' : '🔇 Sound: OFF';
+            updateGlobalHeader();
+            renderMainMenu();
+        });
+    </script>
+</body>
+</html>
